@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Barang</title>
+    <style>
+        body{
+            font-family: sans-serif;
+            padding: 20px;
+        }
+        .box{
+            background: #f9f9f9;
+            padding: 20px;
+            border: 1px solid #ddd;
+            width: 300px;
+        }
+    </style>
+</head>
+<body>
+    <h2>✏️ Edit Barang</h2>
+    <div class="box">
+        <form action="/proses_edit/{{ data_barang[0] }}" method="POST">
+            <label for="">Nama Barang:</label><br>
+            <input type="text" name="nama_baru" value="{{ data_barang[1] }}" required>
+            <br><br>
+            <button type="submit">Simpan Perubahan</button>
+            <a href="/" style="margin-left: 10px;">Batal</a>
+        </form>
+    </div>
+</body>
+</html>

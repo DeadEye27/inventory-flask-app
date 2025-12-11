@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gudang Abadi Jaya</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+        body{
+            font-family: sans-serif;
+            padding: 20px;
+        }
+        table{
+            width: 50%;
+            border-collapse: collapse;
+        }
+        th, td{
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th{
+            background-color: #f2f2f2;
+        }
+        .box{
+            background: #f9f9f9;
+            padding: 20px;
+            border: 1px solid #ddd;
+            width: 300px;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <div class="card shadow p-4">
+
+            <h1 class="text-center mb-4">📦 Stok Gudang Abadi Jaya</h1>
+            <!-- <div style="margin-bottom: 20px; background: #e0e0e0; padding: 15px; border-radius: 5px;"> -->
+                <div class="card p-3 mb-4 bg-white border-0 shadow-sm">
+                    <h3>Tambah Barang Baru</h3>
+                    <form action="/tambah" method="POST" class="d-flex gap-2">
+                        <input type="text" name="nama_barang" class="form-control" placeholder="Nama Barang..." required>
+                        <button type="submit" class="btn btn-success">Simpang ke Gudang</button>
+                    </form>
+                </div>
+                <table class="table table-hover table-bordered">
+                    <thead class="table-dark">
+                    
+                        <tr>
+                            <th>No</th>
+                            <th>ID Barang</th>
+                            <th>Nama Barang</th>
+                            <th style="width: 200px;">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    
+                        {% for barang in daftar_barang %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>{{ barang[0] }}</td>
+                            <td class="fw-bold">{{ barang[1] }}</td>
+                            <td>
+                                <a href="/edit/{{ barang[0] }}" class="btn btn-sm btn-primary">
+                                    <!-- <button style="background-color: blue; color: white; padding: 5px 10px; cursor: pointer; margin-right: 5px;"></button> -->
+                                    Edit
+                                </a>
+                                <form action="/hapus/{{ barang[0] }}" method="POST" style="display: inline;">
+                                    <!-- <button type="submit" style="background-color: red; color: white; padding: 5px 10px; cursor: pointer;">Delete</button> -->
+                                    <button type="submit" class="">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+        </div>
+        <p class="text-center text-muted mt-3">Dibuat dengan Python Flask & SQLite</p>
+    </div>
+</body>
+</html>
