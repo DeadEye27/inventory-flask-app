@@ -40,6 +40,7 @@
                     <h3>Tambah Barang Baru</h3>
                     <form action="/tambah" method="POST" class="d-flex gap-2">
                         <input type="text" name="nama_barang" class="form-control" placeholder="Nama Barang..." required>
+                        <input type="number" name="stok_barang" class="form-control" placeholder="Stok Barang..." required>
                         <button type="submit" class="btn btn-success">Simpang ke Gudang</button>
                     </form>
                 </div>
@@ -48,8 +49,9 @@
                     
                         <tr>
                             <th>No</th>
-                            <th>ID Barang</th>
+                            <!-- <th>ID Barang</th> -->
                             <th>Nama Barang</th>
+                            <th>Stok Barang</th>
                             <th style="width: 200px;">Aksi</th>
                         </tr>
                     </thead>
@@ -58,9 +60,10 @@
                         {% for barang in daftar_barang %}
                         <tr>
                             <td>{{ loop.index }}</td>
-                            <td>{{ barang[0] }}</td>
+                            <!-- <td>{{ barang[0] }}</td> -->
                             <td class="fw-bold">{{ barang[1] }}</td>
-                            <td>
+                            <td class="fw-bold">{{ barang[2] }}</td>
+                            <td style="text-align: center;">
                                 <a href="/edit/{{ barang[0] }}" class="btn btn-sm btn-primary">
                                     <!-- <button style="background-color: blue; color: white; padding: 5px 10px; cursor: pointer; margin-right: 5px;"></button> -->
                                     Edit

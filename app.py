@@ -11,10 +11,10 @@ def ambil_data_gudang():
     conn.close()
     return data
 
-def tambah_ke_db(nama):
+def tambah_ke_db(nama, stok_barang):
     conn = sqlite3.connect('gudang.db')
     cursor = conn.cursor()
-    cursor.execute("INSERT INTO barang (nama) VALUES (?)", (nama,))
+    cursor.execute("INSERT INTO barang (nama, stok) VALUES (?, ?)", (nama,stok_barang))
     conn.commit()
     conn.close()
 
@@ -33,10 +33,10 @@ def ambil_satu_barang(id_barang):
     conn.close()
     return data
 
-def update_barang(id_barang, nama_baru):
+def update_barang(id_barang, nama_baru, stok_baru):
     conn = sqlite3.connect('gudang.db')
     cursor = conn.cursor()
-    cursor.execute("UPDATE barang SET nama = ? WHERE id = ?", (nama_baru, id_barang))
+    cursor.execute("UPDATE barang SET nama = ?, stok = ? WHERE id = ?", (nama_baru, stok_baru, id_barang))
     conn.commit()
     conn.close()
 
@@ -52,11 +52,13 @@ def halaman_utama():
 def tambah_barang_via_web():
     # 1. Ambil Data yang diketik user di HTML tadi (name = nama_barang)
     nama_baru = request.form['nama_barang']
+    stok_baru = request.form['stok_barang']
     
     # 2. Validasi Sederhana 
     # kalau tidak kosong kita simpan
-    if nama_baru : 
-        tambah_ke_db(nama_baru)
+    if nama_baru :
+        if stok_baru :  
+            tambah_ke_db(nama_baru, stok_baru)
     
     # 3. Setelah simpan, lanjut redirect ke halaman utama
     return redirect('/')
@@ -74,7 +76,8 @@ def hal_edit(id_barang):
 @app.route('/proses_edit/<int:id_barang>', methods=['POST'])
 def proses_edit(id_barang):
     nama_baru = request.form['nama_baru']
-    update_barang(id_barang, nama_baru)
+    stok_baru = request.form['stok_baru']
+    update_barang(id_barang, nama_baru, stok_baru)
     return redirect('/')
 
 # 3. Menghidupkan Server
